@@ -1,28 +1,45 @@
 import React from 'react';
-import { Crown, Zap } from 'lucide-react';
+import { Crown, Zap, ChevronRight } from 'lucide-react';
 
-export const PremiumBanner: React.FC = () => {
+interface PremiumBannerProps {
+  onClick?: () => void;
+}
+
+export const PremiumBanner: React.FC<PremiumBannerProps> = ({ onClick }) => {
   return (
-    <div className="mx-6 mt-6 relative overflow-hidden rounded-2xl bg-gradient-to-r from-yellow-600 to-yellow-400 p-0.5 group cursor-pointer shadow-lg shadow-yellow-900/20 hover:shadow-yellow-600/20 transition-all">
-      <div className="absolute inset-0 bg-white/20 blur-xl group-hover:opacity-75 transition-opacity opacity-0"></div>
+    <div onClick={onClick} className="mx-4 mt-6 relative group cursor-pointer">
       
-      <div className="relative bg-gray-900 rounded-2xl p-4 flex items-center justify-between overflow-hidden">
-        {/* Decorative background elements */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+      {/* Background with clipped corners */}
+      <div 
+        className="relative bg-gradient-to-r from-amber-900/40 via-[#1a1005] to-amber-900/20 border border-amber-500/30 overflow-hidden transition-all duration-300 group-hover:border-amber-500/60"
+        style={{ clipPath: 'polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)' }}
+      >
         
-        <div className="flex items-center gap-3 z-10">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-lg">
-            <Crown size={24} className="text-black" fill="black" />
-          </div>
-          <div>
-            <h3 className="font-display font-bold text-white text-lg leading-tight">Go Premium</h3>
-            <p className="text-gray-400 text-xs">Unlock 100+ Pro Servers & No Ads</p>
-          </div>
+        {/* Animated Sweep */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-400/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] skew-x-[-20deg]"></div>
+        
+        <div className="p-4 flex items-center justify-between relative z-10">
+            <div className="flex items-center gap-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center transform skew-x-[-10deg] shadow-lg border border-amber-400">
+                    <Crown size={20} className="text-black transform skew-x-[10deg]" strokeWidth={2.5} />
+                </div>
+                
+                <div>
+                    <h3 className="font-display font-black text-white text-lg tracking-wider italic leading-none">
+                        ELITE <span className="text-amber-500">PASS</span>
+                    </h3>
+                    <div className="flex items-center gap-2 mt-1">
+                        <span className="text-[10px] font-mono text-amber-400/80 bg-amber-900/30 px-1 border border-amber-500/20">UNCAPPED SPEED</span>
+                        <span className="text-[10px] font-mono text-gray-500">|</span>
+                        <span className="text-[10px] font-mono text-amber-400/80">NO ADS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div className="text-amber-500 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                 <ChevronRight size={24} />
+            </div>
         </div>
-
-        <button className="z-10 bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-1 transition-colors">
-          Upgrade <Zap size={14} fill="black" />
-        </button>
       </div>
     </div>
   );
